@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄鑫 - 翻译专业简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 头部区域 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "❝";
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            top: -20px;
+            left: 10px;
+            font-family: serif;
+        }
+
+        /* 🔥 修改后的头像样式 - 支持照片 */
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;           /* 圆形 */
+            object-fit: cover;            /* 关键：防止变形，保持比例 */
+            object-position: top center;  /* 显示头部，避免裁切到脸 */
+            border: 3px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: 0 auto 15px;
+            display: block;
+            background: rgba(255,255,255,0.1); /* 加载前的背景色 */
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* 内容区域 */
+        .content {
+            padding: 30px;
+        }
+
+        /* 个人介绍 */
+        .intro {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 0 10px 10px 0;
+            position: relative;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .intro::before {
+            content: """;
+            font-size: 40px;
+            color: #667eea;
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-family: Georgia, serif;
+        }
+
+        /* 手风琴菜单样式 */
+        .accordion {
+            margin-top: 20px;
+        }
+
+        .accordion-item {
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .accordion-header {
+            background: white;
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .accordion-header:hover {
+            background: #f8f9fa;
+            color: #667eea;
+        }
+
+        .accordion-header.active {
+            background: #f0f4ff;
+            color: #667eea;
+        }
+
+        .accordion-icon {
+            font-size: 12px;
+            transition: transform 0.3s;
+            color: #999;
+        }
+
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+            color: #667eea;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+            background: #fafbfc;
+        }
+
+        .accordion-content.show {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .accordion-inner {
+            padding: 20px;
+        }
+
+        /* 教育背景时间线 */
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: #e0e0e0;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-date {
+            min-width: 110px;
+            font-size: 13px;
+            color: #667eea;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .timeline-content h4 {
+            color: #333;
+            font-size: 15px;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* 证书列表样式 */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .cert-list li:last-child {
+            border-bottom: none;
+        }
+
+        .cert-list li:hover {
+            background: #f5f5f5;
+            margin: 0 -20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            border-radius: 8px;
+        }
+
+        /* 可点击的证书项 */
+        .cert-clickable {
+            cursor: pointer !important;
+        }
+
+        .cert-clickable:hover {
+            color: #667eea !important;
+        }
+
+        .cert-clickable .cert-text::after {
+            content: " 👆 点击查看证书";
+            font-size: 12px;
+            color: #667eea;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cert-clickable:hover .cert-text::after {
+            opacity: 1;
+        }
+
+        .cert-number {
+            background: #667eea;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* 图片弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .modal-img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: zoomIn 0.3s;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 1001;
+        }
+
+        .modal-close:hover {
+            color: #ff6b6b;
+        }
+
+        .modal-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+            body {
+                padding: 0;
+            }
+            .avatar {
+                width: 90px;  /* 手机上稍小一点 */
+                height: 90px;
+            }
+            .modal-img {
+                max-width: 95%;
+            }
+            .modal-close {
+                top: 10px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 头部信息 -->
+        <div class="header">
+            <!-- 🔥 关键修改：把原来的 <div class="avatar">📚</div> 换成下面的 img 标签 -->
+            <img src="photo.jpg" class="avatar" alt="黄鑫">
+            
+            <h1 class="name">黄鑫</h1>
+            <div class="subtitle">翻译 · 文字 · 细节控</div>
+        </div>
+
+        <!-- 主要内容 -->
+        <div class="content">
+            <!-- 个人介绍 -->
+            <div class="intro">
+                个人介绍：性格随和且学习力强，爱钻研翻译技术，喜欢整理文献，是个对文字和排版有着"强迫症"级热爱的翻译小能手。
+            </div>
+
+            <!-- 手风琴菜单 -->
+            <div class="accordion">
+                
+                <!-- 教育背景 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🎓 教育背景</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="timeline-item">
+                                <div class="timeline-date">2021.09<br>↓<br>2025.06</div>
+                                <div class="timeline-content">
+                                    <h4>西华师范大学</h4>
+                                    <p>英语师范（本科）</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-date">2025.09<br>↓<br>2028.06</div>
+                                <div class="timeline-content">
+                                    <h4>中南林业科技大学</h4>
+                                    <p>翻译（硕士）</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 证书与荣誉 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🏆 证书与荣誉</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <ul class="cert-list">
+                                <li class="cert-clickable" onclick="openModal()">
+                                    <span class="cert-number">1</span>
+                                    <span class="cert-text">全国翻译专业资格三级笔译证书（CATTI-3）</span>
+                                </li>
+                                <li>
+                                    <span class="cert-number">2</span>
+                                    <span>大学英语四级590+、六级550+</span>
+                                </li>
+                                <li>
+                                    <span class="cert-number">3</span>
+                                    <span>英语专业四级、八级良好</span>
+                                </li>
+                                <li>
+                                    <span class="cert-number">4</span>
+                                    <span>全国计算机证书二级证书</span>
+                                </li>
+                                <li>
+                                    <span class="cert-number">5</span>
+                                    <span>2025年"外研社·国才杯"外语能力大赛·综合能力赛项校赛银奖</span>
+                                </li>
+                                <li>
+                                    <span class="cert-number">6</span>
+                                    <span>"新青年新创意"湖南省第十一届大学生公益广告大赛·视频类二等奖</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            热爱翻译 · 专注细节 · 追求卓越
+        </div>
+    </div>
+
+    <!-- 图片弹窗层 -->
+    <div id="certModal" class="modal" onclick="closeModal(event)">
+        <span class="modal-close" onclick="closeModal(event)">&times;</span>
+        <div class="modal-content">
+            <img class="modal-img" src="catti.jpg" alt="CATTI-3证书">
+            <div class="modal-caption">全国翻译专业资格三级笔译证书（CATTI-3）</div>
+        </div>
+    </div>
+
+    <script>
+        // 手风琴切换函数
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const isOpen = content.classList.contains('show');
+            
+            document.querySelectorAll('.accordion-content').forEach(item => {
+                item.classList.remove('show');
+            });
+            document.querySelectorAll('.accordion-header').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (!isOpen) {
+                content.classList.add('show');
+                header.classList.add('active');
+            }
+        }
+
+        // 打开证书图片弹窗
+        function openModal() {
+            event.stopPropagation();
+            document.getElementById('certModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭证书图片弹窗
+        function closeModal(event) {
+            if (event.target.className === 'modal' || 
+                event.target.className === 'modal-close' ||
+                event.key === 'Escape') {
+                document.getElementById('certModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal({target: {className: 'modal'}});
+            }
+        });
+
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.accordion-item');
+            items.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    item.style.transition = 'all 0.5s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 100 + 300);
+            });
+        });
+    </script>
+
+</body>
+</html>
